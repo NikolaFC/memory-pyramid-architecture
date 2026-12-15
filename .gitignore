@@ -21,11 +21,22 @@ logs/
 
 # Ignore test artifacts
 test/
-tests/
 *.test
 
 # Ignore local config overrides
 config.local.json
 
 # Keep examples but ignore real data
-# (examples/ directory contains templates, not actual data)
+.env*
+*.sqlite*
+*.db*
+*.jsonl
+!/examples/recall.jsonl
+*.pem
+*.key
+MEMORY.md
+memory/
+daily_reviews/
+weekly_distills/
+!examples/layer2-knowledge/daily_reviews/
+!examples/layer2-knowledge/weekly_distills/
