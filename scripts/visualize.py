@@ -57,7 +57,7 @@ graph TD
 
 ## Night-Owl Mode
 
-- Activities between 22:00-07:00 (Europe/London) belong to "last night"
+- Activities between 22:00-07:00 in the configured timezone belong to the night starting at 22:00
 - Ensures timeline continuity
 - Prevents calendar-based fragmentation
 """

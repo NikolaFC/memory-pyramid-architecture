@@ -8,7 +8,12 @@ on:
 
 jobs:
   verify:
-    runs-on: ubuntu-latest
+    name: verify (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
 
@@ -18,10 +23,13 @@ jobs:
           python-version: '3.x'
 
       - name: Verify suite
-        run: python3 scripts/verify_suite.py
+        run: python scripts/verify_suite.py
 
       - name: Hygiene scan
-        run: python3 scripts/hygiene_scan.py
+        run: python scripts/hygiene_scan.py
 
       - name: Sync drift check
-        run: python3 scripts/sync_drift_check.py
+        run: python scripts/sync_drift_check.py
+
+      - name: Unit tests
+        run: python -m unittest discover -s tests

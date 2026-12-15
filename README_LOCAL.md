@@ -5,7 +5,7 @@
 
 ## Version
 
-Current release: **1.2.0**. See [CHANGELOG.md](CHANGELOG.md) for release notes.
+Current version: **1.3.0**. See [CHANGELOG.md](CHANGELOG.md) for release notes.
 
 ## What is This?
 

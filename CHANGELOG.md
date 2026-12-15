@@ -4,6 +4,14 @@ All notable changes to Memory Pyramid Architecture are documented here.
 
 The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project uses semantic versioning for public documentation releases.
 
+## [1.3.0] - Unreleased
+
+- Migration for custom readers of `scripts/config.json` — paths now resolve directly under the selected data root. Set your own time zone before scheduling. The bundled example uses UTC. Existing files and schedules stay in place.
+- Replace legacy sample logs with a fictional map project and add checks for personal paths, credentials and unexpected data files.
+- Initialize a new navigation file safely and separate the data root from repository checks. Use `npm run bootstrap -- --root ../demo-memory` for the npm wrapper.
+- Add offline, scope-specific recall, time decay, reinforcement, pinned records and source-linked review candidates. Try `python -m pyramid demo` from the checkout.
+- Exercise initialization and retrieval with synthetic fixtures. Document scheduler boundaries and recovery after missed runs.
+
 ## [1.2.0] - 2026-08-14
 
 ### Added

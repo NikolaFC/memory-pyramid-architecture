@@ -1,6 +1,6 @@
 # Memory Pyramid Architecture Skill - Summary
 
-**Current version: 1.2.0**
+**Current version: 1.3.0**
 
 See [CHANGELOG.md](CHANGELOG.md) for release history.
 
@@ -16,6 +16,8 @@ memory-pyramid-architecture/
 ├── .github/workflows/ci.yml           # GitHub Actions verification
 ├── README_EN.md / README_ZH.md        # Language variants
 ├── README_LOCAL.md                    # Local deployment notes
+├── pyramid/                           # Optional offline recall and review
+├── tests/                             # Behavioral tests
 ├── scripts/
 │   ├── init.py                        # Setup / verification helper
 │   ├── config.json                    # Baseline layer and cron config
@@ -43,7 +45,7 @@ memory-pyramid-architecture/
 ## 🚀 Quick Installation
 
 ```bash
-python3 scripts/init.py --root <memory-root>
+python3 scripts/init.py --root ../demo-memory
 python3 scripts/verify_suite.py
 python3 scripts/hygiene_scan.py
 python3 scripts/sync_drift_check.py

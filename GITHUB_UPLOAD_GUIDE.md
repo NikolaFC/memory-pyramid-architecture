@@ -10,6 +10,7 @@ python3 scripts/verify_suite.py
 python3 scripts/sync_drift_check.py
 python3 scripts/hygiene_scan.py
 python3 -m unittest discover -s tests
+python3 -m pyramid demo
 ```
 
 3. 扫描器读取 Git 跟踪路径的工作树内容。它不验证历史、提交署名或自然语言中的私人故事。人工核对每个待发布提交、附件和 CI 输出。确认没有新增个人信息、密钥、真实会话或本机配置。

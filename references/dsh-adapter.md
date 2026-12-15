@@ -11,31 +11,58 @@ identifiers; substitute your own `<memory-root>`.
 | Four layer directories | under the OpenClaw workspace | under your `<memory-root>` (e.g. a shared memory dir) |
 | Layer 4 raw sources | OpenClaw session transcripts / memory index | DSH session records (`session.jsonl` / `.zstd` per session) |
 | Retrieval index (QMD collections) | `qmd` CLI + `openclaw.json` | DSH retrieval skill/tools over plain files (read/glob/grep) |
-| Cron engine | `openclaw cron add` | DSH cron engine (5-field cron, local time) |
-| Model selection | explicit model in cron payload | explicit `model` per job (mandatory) |
+| Scheduler | `openclaw cron add` | any durable scheduler; current DSH also exposes `schedule_create` |
+| Model selection | deployment-specific | deployment-specific; not fixed by the pyramid |
 
 ## Initializing the baseline
 
 ```bash
-python3 scripts/init.py --root <memory-root>
+python3 scripts/init.py --root ../demo-memory
 ```
 
-`init.py` is harness-agnostic since v1.1.0: it only creates layer directories,
-optionally appends the diagram to `<memory-root>/MEMORY.md`, and prints the
-cron contract. It refuses to guess a location — pass `--root` explicitly.
+`init.py` creates layer directories and a navigation file, appends the diagram
+once if missing, and prints the scheduling contract. Choose the data directory
+with `--root` or `MEMORY_PYRAMID_DIR`. Keep it outside the source checkout.
 
-## Cron jobs on DSH
+## Scheduling the four core jobs
 
-Create the four core jobs in the DSH cron engine. **Every job must specify an
-explicit model** (a lightweight model is the usual choice for distillation
-jobs; use a stronger model only if weekly compounding quality is insufficient).
+The jobs can run on any durable scheduler. Model selection is a deployment
+choice, not a scheduling requirement.
 
-| Job | Schedule | Output (relative to `<memory-root>`) |
+| Job | Fictional UTC schedule | Output (relative to `<memory-root>`) |
 |---|---|---|
-| Late Hour Sync | `0 7 * * *` | `YYYY-MM-DD-last-night.md` (previous night's date) |
-| Micro-Sync | `0 10,13,16,19,22 * * *` | append to `YYYY-MM-DD.md` |
-| Daily Review | `10 22 * * *` | `daily_reviews/YYYY-MM-DD.md` |
-| Weekly Compound | `55 23 * * 0` | `weekly_distills/YYYY-Wxx.md` (or dated file) |
+| Late Hour Sync | daily 07:00 | `YYYY-MM-DD-last-night.md` (previous night's date) |
+| Micro-Sync | daily 10:00, 13:00, 16:00, 19:00, 22:00 | append to `YYYY-MM-DD.md` |
+| Daily Review | daily 22:10 | `daily_reviews/YYYY-MM-DD.md` |
+| Weekly Compound | Sunday 23:55 | `weekly_distills/YYYY-Wxx.md` (or dated file) |
+
+Legacy deployments may express these as five-field cron entries, respectively
+`0 7 * * *`, `0 10,13,16,19,22 * * *`, `10 22 * * *`, and `55 23 * * 0`.
+Do not confuse that legacy syntax with current DSH `schedule_create`, which
+takes one `DTSTART` line and one RFC 5545 `RRULE` line. Equivalent fictional
+examples, with no model selection implied:
+
+```text
+Late Hour Sync
+DTSTART;TZID=Etc/UTC:20300101T070000
+RRULE:FREQ=DAILY;BYHOUR=7;BYMINUTE=0
+
+Micro-Sync
+DTSTART;TZID=Etc/UTC:20300101T100000
+RRULE:FREQ=DAILY;BYHOUR=10,13,16,19,22;BYMINUTE=0
+
+Daily Review
+DTSTART;TZID=Etc/UTC:20300101T221000
+RRULE:FREQ=DAILY;BYHOUR=22;BYMINUTE=10
+
+Weekly Compound
+DTSTART;TZID=Etc/UTC:20300106T235500
+RRULE:FREQ=WEEKLY;BYDAY=SU;BYHOUR=23;BYMINUTE=55
+```
+
+Use an explicit IANA timezone in `DTSTART;TZID=...`; never assume the host's
+local timezone. A timezone-aware rule preserves local clock time across
+daylight-saving changes. These examples intentionally use UTC.
 
 ### Inputs per job
 
@@ -53,10 +80,9 @@ jobs; use a stronger model only if weekly compounding quality is insufficient).
 Outputs: Late Hour Sync, Daily Review, and Weekly Compound write full files;
 Micro-Sync **appends** a timestamped section to the day log.
 
-### Engine capabilities your DSH cron engine needs
+### Scheduler and worker requirements
 
-If your DSH cron engine is a plain LLM caller with file context injection,
-the following capabilities are required to run the pyramid faithfully:
+The scheduler triggers work; the worker supplies these capabilities:
 
 1. **Session extraction** — read compressed DSH session records and extract
    user/assistant text messages since a given timestamp (skip system-injected
@@ -64,13 +90,28 @@ the following capabilities are required to run the pyramid faithfully:
 2. **Glob context** — inject the N most recently modified files matching a
    pattern (for Weekly Compound's review inputs).
 3. **Append output mode** — Micro-Sync must append, never overwrite.
-4. **Previous-date placeholder** — Late Hour Sync output files are named with
-   the *previous* night's date (a `{date-1d}`-style expansion handles
-   month/year boundaries correctly).
+4. **Cross-day and calendar correctness** — Late Hour Sync names its output
+   with the *previous* night's date. Compute windows and dates in the
+   configured timezone, including midnight, month/year boundaries, and DST
+   transitions; do not subtract "24 hours" from a formatted local date.
+5. **Idempotency and deduplication** — key a run by job, logical window, and
+   source watermark. Retries must not duplicate Micro-Sync sections or
+   reprocess the same source records. Full-file outputs should be replaced
+   atomically from the same logical input window.
+6. **Missed-run reconciliation** — persist the last successful watermark and
+   schedule. After downtime, process the unprocessed window (or explicitly
+   bounded backfill), rather than silently starting at "now" or inventing
+   activity. Keep a visible backlog/failure state.
+7. **Multi-device isolation** — use device-qualified source cursors, run keys,
+   locks, and output staging. Do not share a mutable cursor between devices;
+   merge only complete, source-attributed artifacts and resolve write
+   conflicts explicitly.
+8. **Source traceability** — retain source record IDs/paths, timestamps,
+   device ID, and content hashes or watermarks with each derived artifact.
+   Keep private source references out of public summaries.
 
-If the engine cannot extract session activity, the baseline degrades: sync
-jobs get no raw input and must honestly report "no source data" instead of
-fabricating activity.
+If the worker cannot extract session activity, sync jobs must report "no
+source data" instead of fabricating activity.
 
 ## Retrieval on DSH
 
@@ -85,14 +126,30 @@ and follow the baseline retrieval priority
 5. `YYYY-MM-DD-last-night.md` — structured night log
 6. raw session records — exact recall only
 
+Index coverage is not recall. Report indexed sources, bytes/records, freshest
+source timestamp, and indexing failures separately from retrieval evaluation.
+A green index-health check only proves known sources were processed; it does
+not prove a query returns the right memory. Measure recall separately with a
+small fictional labeled query set and known expected sources.
+
+Track at least per-job last success, lag from scheduled time, processed versus
+expected source count, backlog age, retry/dedup count, and write failures.
+These are health signals, not proof of semantic quality.
+
 ## Validation checklist
 
 After installation, verify:
 
 - [ ] All four jobs exist with the expected schedules and timezone.
-- [ ] Every LLM-backed job explicitly specifies a model.
-- [ ] Micro-Sync appends (run it twice and confirm the file grew).
+- [ ] The scheduler syntax and timezone are explicit; LLM model policy is
+      documented separately when applicable.
+- [ ] Micro-Sync appends distinct logical runs; replaying one run adds nothing.
 - [ ] Late Hour Sync names its output with the previous night's date.
+- [ ] A duplicate trigger does not duplicate output or advance the watermark.
+- [ ] A simulated missed run backfills only the unprocessed source window.
+- [ ] Two fictional devices cannot overwrite each other's cursors or outputs.
+- [ ] Derived artifacts retain source and device attribution.
+- [ ] Index coverage and retrieval recall are reported as separate checks.
 - [ ] Jobs with no source data report that honestly instead of fabricating.
 - [ ] Retrieval reads the distilled layers before the raw layer.
 

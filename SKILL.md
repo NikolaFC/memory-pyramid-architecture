@@ -7,13 +7,13 @@ triggers:
   - "configure night-owl memory"
   - "memory workflow setup"
 author: "Satoshi & Duoduo"
-version: "1.2.0"
-date: "2026-08-14"
+version: "1.3.0"
+date: "2026-12-15"
 ---
 
 # Memory Pyramid Architecture Skill
 
-**Current version: 1.2.0**
+**Current version: 1.3.0**
 
 A production-ready, four-layer memory baseline with night-owl-friendly time boundaries. Originally built for OpenClaw; the baseline itself is harness-agnostic, with per-harness adapter docs (OpenClaw native, `references/dsh-adapter.md` for DeepSeek Harness).
 
@@ -53,13 +53,13 @@ Layer 4: Raw Sources
 ### 1. Initialize or verify the baseline
 
 ```bash
-python3 scripts/init.py --root <memory-root>
+python3 scripts/init.py --root ../demo-memory
 ```
 
 This should:
 
 - Create required directories (`topics/`, `daily_reviews/`, `weekly_distills/`)
-- Optionally append the architecture diagram to `<memory-root>/MEMORY.md`
+- Create `<memory-root>/MEMORY.md` or append the diagram once while preserving existing text
 - Print the core cron contract (harness-specific installation is separate)
 
 ### 2. Verify setup
@@ -130,7 +130,7 @@ Edit `scripts/config.json`:
   "night_owl": {
     "day_end": "22:00",
     "day_start": "07:00",
-    "timezone": "Europe/London"
+    "timezone": "Etc/UTC"
   }
 }
 ```

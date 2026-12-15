@@ -16,8 +16,9 @@ examples/
 │   │   └── 2026-02-17.md
 │   └── weekly_distills/
 │       └── 2026-W07.md
-└── layer1-navigation/           # Quick index
-    └── MEMORY.md.example
+├── layer1-navigation/           # Quick index
+│   └── index.md
+└── recall.jsonl                 # Synthetic offline demo
 ```
 
 ## Usage

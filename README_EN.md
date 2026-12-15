@@ -1,13 +1,13 @@
 # Memory Pyramid Architecture
 
-**Version: 1.2.0**
-**Last updated: 2026-08-14**
+**Version: 1.3.0**
+**Last updated: 2026-12-15**
 
-[![Version](https://img.shields.io/badge/version-1.2.0-blue.svg)](VERSION)
+[![Version](https://img.shields.io/badge/version-1.3.0-blue.svg)](VERSION)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![OpenClaw](https://img.shields.io/badge/OpenClaw-Compatible-blue.svg)](https://openclaw.ai)
 
-> 🏗️ A production-ready, four-layer memory baseline with night-owl-aware session boundaries. Harness-agnostic at its core, with per-harness adapters (OpenClaw native, DeepSeek Harness via the DSH adapter).
+Keep four Markdown layers and optionally [rank memories offline](references/recall.md) using dates, confirmations and source references.
 
 This repository is the portable baseline. A local production deployment may add live status, session transcript indexing, short-term memory promotion, dreaming, KB gardening, or skill/evolver governance as **overlays**.
 
@@ -23,9 +23,10 @@ This repository is the portable baseline. A local production deployment may add 
 ## 🚀 Quick Start
 
 ```bash
-git clone https://github.com/<owner>/memory-pyramid-architecture.git
+git clone https://github.com/NikolaFC/memory-pyramid-architecture.git
 cd memory-pyramid-architecture
-python3 scripts/init.py --root <memory-root>
+python3 -m pyramid demo
+python3 scripts/init.py --root ../demo-memory
 python3 scripts/verify_suite.py
 python3 scripts/hygiene_scan.py
 python3 scripts/sync_drift_check.py

@@ -1,15 +1,15 @@
 # 记忆金字塔架构
 
-**当前版本：1.2.0**
-**最后更新：2026-08-14**
+**当前版本：1.3.0**
+**最后更新：2026-12-15**
 
-[![Version](https://img.shields.io/badge/version-1.2.0-blue.svg)](VERSION)
+[![Version](https://img.shields.io/badge/version-1.3.0-blue.svg)](VERSION)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![OpenClaw](https://img.shields.io/badge/OpenClaw-Compatible-blue.svg)](https://openclaw.ai)
 
 > 🏗️ 四层记忆基线架构，针对夜猫子工作流优化。基线本体与 harness 无关，各 harness 有独立适配文档（OpenClaw 原生，DeepSeek Harness 见 DSH 适配文档）。
 
-本仓库记录的是**可公开复用的基线**。真实生产环境可以在其上增加 live status、session transcript 索引、短期记忆晋升、dreaming、KB Gardener、skill/evolver 边界等能力；这些应称为 **production overlay（生产叠加层）**，不是不兼容的“2.0 重写版”。
+保留历史，同时减少旧信息对新对话的干扰。四层 Markdown 可以独立使用。可选的[离线示例](references/recall.md)只依赖 Python 标准库，用虚构记录演示按项目检索、休眠、确认强化和来源核对。
 
 ## ✨ 特性
 
@@ -23,9 +23,10 @@
 ## 🚀 快速开始
 
 ```bash
-git clone https://github.com/<owner>/memory-pyramid-architecture.git
+git clone https://github.com/NikolaFC/memory-pyramid-architecture.git
 cd memory-pyramid-architecture
-python3 scripts/init.py --root <memory-root>
+python3 -m pyramid demo
+python3 scripts/init.py --root ../demo-memory
 python3 scripts/verify_suite.py
 python3 scripts/hygiene_scan.py
 python3 scripts/sync_drift_check.py

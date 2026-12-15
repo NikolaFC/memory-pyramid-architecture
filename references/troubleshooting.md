@@ -1,6 +1,8 @@
 # Troubleshooting Guide
 
-Common issues and solutions for the Memory Pyramid Architecture.
+Start in the checkout root. Use `python -m pyramid demo` to check offline recall with fictional data. For empty search results, verify scope, query, creation date and the last confirmation date. See [recall](recall.md). Keep raw inputs and terminal output private.
+
+Examples below using `~/.openclaw` refer to legacy OpenClaw installations. For other schedulers use the [adapter guide](dsh-adapter.md). Initialization leaves scheduler and index configuration to your host.
 
 ## Installation Issues
 
@@ -8,8 +10,7 @@ Common issues and solutions for the Memory Pyramid Architecture.
 
 **Solution**:
 ```bash
-chmod +x ~/.openclaw/workspace/skills/memory-pyramid-architecture/scripts/init.py
-python3 ~/.openclaw/workspace/skills/memory-pyramid-architecture/scripts/init.py
+python3 scripts/init.py --root ../demo-memory
 ```
 
 ### Directories not created
@@ -185,7 +186,7 @@ qmd status
 qmd rebuild
 
 # Or delete and recreate
-rm -rf ~/.openclaw/qmd
+# Use the index manager's documented rebuild operation after verifying a backup.
 qmd init
 qmd update
 ```
@@ -359,7 +360,7 @@ cp -r ~/.openclaw/qmd ~/.openclaw/qmd.backup.$(date +%Y%m%d)
 qmd rebuild
 
 # Or full reset
-rm -rf ~/.openclaw/qmd
+# Keep the old index until the replacement passes a known-query check.
 qmd init
 qmd update
 qmd embed
@@ -380,19 +381,15 @@ tail ~/.openclaw/workspace/memory/realtime-sync.log
 tail ~/.openclaw/gateway.log
 ```
 
-### Debug mode
-
-Run scripts manually with debug output:
+### Check supported arguments
 
 ```bash
-python3 ~/.openclaw/workspace/skills/memory-pyramid-architecture/scripts/init.py --debug
+python3 scripts/init.py --help
 ```
 
 ### Community support
 
-- OpenClaw Discord: [link]
-- GitHub Issues: [link]
-- Ask your AI assistant!
+Report failures using a synthetic reproduction and version numbers. Exclude session transcripts, local paths, credentials and personal details.
 
 ## Prevention Checklist
 

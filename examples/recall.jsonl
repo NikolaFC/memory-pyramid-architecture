@@ -1,0 +1,4 @@
+{"scope":"atlas","id":"a","date":"2026-01-01","text":"Use A4 paper for maps.","source":"note-1","confirmations":["2026-04-02"]}
+{"scope":"studio","id":"b","date":"2026-01-01","text":"Use letter paper for proofs.","source":"note-2","pinned":true}
+{"scope":"atlas","id":"c","date":"2026-03-02","text":"Export maps as SVG.","source":"note-3"}
+{"scope":"atlas","id":"d","date":"2026-03-03","text":"Export maps as SVG.","source":"note-4"}

@@ -1,10 +1,10 @@
 {
   "name": "memory-pyramid-architecture",
-  "version": "1.0.0",
+  "version": "1.3.0",
   "night_owl": {
     "day_end": "22:00",
     "day_start": "07:00",
-    "timezone": "Europe/London",
+    "timezone": "Etc/UTC",
     "description": "Night activities (22:00-07:00) belong to last night"
   },
   "layers": {
@@ -14,18 +14,18 @@
       "purpose": "Quick index for startup"
     },
     "layer2_knowledge": {
-      "daily_reviews": "./memory/daily_reviews",
-      "weekly_distills": "./memory/weekly_distills",
-      "topics": "./memory/topics",
+      "daily_reviews": "./daily_reviews",
+      "weekly_distills": "./weekly_distills",
+      "topics": "./topics",
       "purpose": "Processed insights and patterns"
     },
     "layer3_structured": {
-      "daytime_logs": "./memory/YYYY-MM-DD.md",
-      "night_logs": "./memory/YYYY-MM-DD-last-night.md",
+      "daytime_logs": "./YYYY-MM-DD.md",
+      "night_logs": "./YYYY-MM-DD-last-night.md",
       "purpose": "Semi-processed activity logs"
     },
     "layer4_raw": {
-      "realtime": "./memory/realtime-YYYY-MM-DD.md",
+      "realtime": "./realtime-YYYY-MM-DD.md",
       "purpose": "Original conversation records"
     }
   },

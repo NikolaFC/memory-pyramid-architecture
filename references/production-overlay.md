@@ -43,9 +43,11 @@ An overlay can be powerful, but it should remain optional and separately documen
 
 ### 2. Session Transcript Indexing
 
-**Purpose**: use OpenClaw session transcripts as the preferred raw source for exact recall.
+**Purpose**: index local session transcripts as a raw source for exact recall.
+OpenClaw is one possible source adapter, not a requirement.
 
-**Validation**:
+**Fictional legacy validation example** (replace commands with those of the
+actual deployment):
 
 ```bash
 openclaw memory status --json
@@ -57,6 +59,9 @@ openclaw memory search "example query"
 - Session transcripts are local/private by default.
 - Public docs should describe the concept, not private session keys or channel IDs.
 - `memory/realtime-YYYY-MM-DD.md` can remain an optional legacy/raw mirror for older deployments.
+- Record source/device attribution, indexed record counts, source freshness,
+  and failures. Index coverage alone does not demonstrate recall; evaluate
+  retrieval separately with labeled queries and expected sources.
 
 ### 3. Short-Term Recall Promotion
 
@@ -126,6 +131,7 @@ When adding an overlay job or subsystem, document:
 - Owner:
 - Entrypoint:
 - Schedule / trigger:
+- Timezone and missed-run policy:
 - Model, if LLM-backed:
 - Tool allowlist:
 - Input paths:
@@ -135,6 +141,9 @@ When adding an overlay job or subsystem, document:
 - Validation command:
 - Rollback / disable procedure:
 - Privacy boundary:
+- Source/device attribution and deduplication key:
+- Health metrics (last success, lag, backlog, coverage):
+- Recall evaluation, separate from index coverage:
 ```
 
 ## Public Documentation Redaction Gate
@@ -159,6 +168,12 @@ Use generic placeholders instead:
 
 ## Recommended Validation Flow
 
+These are fictional legacy CLI examples, not portable commands for every
+deployment. Current DSH scheduled tasks instead use `schedule_create` with an
+explicit-timezone `DTSTART` and an RRULE; see `references/dsh-adapter.md`.
+Any durable scheduler is acceptable if it supports idempotent retries and
+missed-run reconciliation.
+
 ```bash
 openclaw cron list
 openclaw memory status --json
@@ -178,4 +193,10 @@ git diff --stat
 git diff -- README.md references/
 ```
 
-For public pushes, run a local grep for obvious private identifiers before committing.
+Also test cross-midnight/month boundaries, DST where applicable, duplicate
+delivery, downtime backfill, and two-device cursor isolation. Confirm that
+derived artifacts retain source references and that health reporting separates
+last success/lag/backlog/index coverage from measured retrieval recall.
+
+For public pushes, run a local grep for obvious private identifiers before
+committing. All examples in this document are fictional placeholders.

@@ -1,14 +1,14 @@
 # Memory Pyramid Architecture
 
-**Version: 1.2.0**
-**Last updated: 2026-08-14**
+**Version: 1.3.0**
+**Last updated: 2026-12-15**
 
-[![Version](https://img.shields.io/badge/version-1.2.0-blue.svg)](VERSION)
+[![Version](https://img.shields.io/badge/version-1.3.0-blue.svg)](VERSION)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![OpenClaw](https://img.shields.io/badge/OpenClaw-Compatible-blue.svg)](https://openclaw.ai)
 [![DSH](https://img.shields.io/badge/DSH-Adapter-brightgreen.svg)](references/dsh-adapter.md)
 
-> 🏗️ A production-ready, four-layer memory baseline with night-owl-aware session boundaries. Harness-agnostic at its core, with per-harness adapters (OpenClaw native, DeepSeek Harness via the DSH adapter).
+Keep a searchable history without bringing every old detail into the next conversation. Use four Markdown layers on their own or try the optional [offline recall demo](references/recall.md). [中文说明](README_ZH.md)
 
 This repository documents the **portable baseline**. Real production environments may add a small production overlay: live status files, indexed session transcripts, short-term promotion/dreaming pipelines, KB gardening, and skill/evolver boundaries. Those extensions should be documented as overlays, not as an incompatible “v2 rewrite”.
 
@@ -26,11 +26,12 @@ This repository documents the **portable baseline**. Real production environment
 
 ```bash
 # Clone the repository
-git clone https://github.com/<owner>/memory-pyramid-architecture.git
+git clone https://github.com/NikolaFC/memory-pyramid-architecture.git
 cd memory-pyramid-architecture
+python3 -m pyramid demo
 
 # Initialize or verify the baseline files (memory root must be explicit)
-python3 scripts/init.py --root <memory-root>
+python3 scripts/init.py --root ../demo-memory
 
 # Full repository verification
 python3 scripts/verify_suite.py
